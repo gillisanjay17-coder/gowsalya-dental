@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #07767b;
+  --c-primary: 7 118 123;
+  --primary-hover: #05605f;
+  --c-primary-hover: 5 96 95;
+  --secondary: #5dc19e;
+  --c-secondary: 93 193 158;
+  --primary-soft: #e6f4f3;
+  --c-primary-soft: 230 244 243;
+  --foreground: #3f4643;
+  --c-foreground: 63 70 67;
+  --muted-foreground: #6b736f;
+  --c-muted-foreground: 107 115 111; /* darkened from #7A827F to keep 4.5:1 on white and canvas */
+  --canvas: #f1f3f4;
+  --c-canvas: 241 243 244;
+  --card: #ffffff;
+  --c-card: 255 255 255;
+  --border: #e7eaeb;
+  --c-border: 231 234 235;
+  --subtle: #f7f8f8;
+  --c-subtle: 247 248 248;
+  --kpi-blue: #eaf2fe;
+  --c-kpi-blue: 234 242 254;
+  --kpi-lav: #f2edfe;
+  --c-kpi-lav: 242 237 254;
+  --kpi-rose: #fdeef1;
+  --c-kpi-rose: 253 238 241;
+  --kpi-butter: #fef7e3;
+  --c-kpi-butter: 254 247 227;
+  --up-bg: #e8f7ee;
+  --c-up-bg: 232 247 238;
+  --down-bg: #fdecec;
+  --c-down-bg: 253 236 236;
+  --warn-bg: #fdf4e4;
+  --c-warn-bg: 253 244 228;
+  color-scheme: light;
+}
+
+.dark {
+  --primary: #2aa6a9;
+  --c-primary: 42 166 169;
+  --primary-hover: #3cbcbf;
+  --c-primary-hover: 60 188 191;
+  --secondary: #5dc19e;
+  --c-secondary: 93 193 158;
+  --primary-soft: #12302f;
+  --c-primary-soft: 18 48 47;
+  --foreground: #e6ebe9;
+  --c-foreground: 230 235 233;
+  --muted-foreground: #9aa5a1;
+  --c-muted-foreground: 154 165 161;
+  --canvas: #0d1312;
+  --c-canvas: 13 19 18;
+  --card: #151d1c;
+  --c-card: 21 29 28;
+  --border: #25302e;
+  --c-border: 37 48 46;
+  --subtle: #1b2524;
+  --c-subtle: 27 37 36;
+  --kpi-blue: #17233a;
+  --c-kpi-blue: 23 35 58;
+  --kpi-lav: #221c38;
+  --c-kpi-lav: 34 28 56;
+  --kpi-rose: #331c24;
+  --c-kpi-rose: 51 28 36;
+  --kpi-butter: #2f2914;
+  --c-kpi-butter: 47 41 20;
+  --up-bg: #12301f;
+  --c-up-bg: 18 48 31;
+  --down-bg: #3a1717;
+  --c-down-bg: 58 23 23;
+  --warn-bg: #33270f;
+  --c-warn-bg: 51 39 15;
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-canvas text-fg font-sans antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+.tnum { font-variant-numeric: tabular-nums; }
+
+*:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 10px; }
+
+.card { @apply bg-card rounded-card border border-line; }
+.label { @apply text-[12.5px] font-medium text-muted; }
+.input {
+  @apply w-full h-11 rounded-ctl border border-line bg-card px-3 text-[14px] text-fg placeholder:text-muted/70
+         focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition;
+}
+textarea.input { @apply h-auto py-2.5 min-h-[88px]; }
+.scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .24s ease-out both; }
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.skeleton { background: linear-gradient(90deg, var(--subtle) 25%, var(--border) 50%, var(--subtle) 75%); background-size: 800px 100%; animation: shimmer 1.2s infinite linear; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* ---------- Print (A4) ---------- */
+@page { size: A4; margin: 12mm; }
+.a4 { width: 210mm; min-height: 297mm; padding: 14mm 14mm 16mm; background: #fff; color: #222; margin: 0 auto; box-sizing: border-box; }
+@media print {
+  body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .a4 { width: auto; min-height: auto; padding: 0; box-shadow: none !important; margin: 0; }
+  .print-avoid { break-inside: avoid; }
+}
